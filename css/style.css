@@ -1,0 +1,56 @@
+/* ===== Base ===== */
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { overflow-x: hidden; }
+::selection { background: var(--color-primary); color: #fff; }
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; }
+
+/* ===== Navbar on small screens: keep logo + theme toggle only ===== */
+@media (max-width: 767px) {
+  .nav-links a { display: none; }
+}
+
+/* ===== Active nav link ===== */
+.nav-links a.active { color: var(--color-primary); font-weight: 700; }
+
+/* ===== Portfolio filter buttons ===== */
+.portfolio-filter.active {
+  background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  color: #fff;
+  border-color: transparent;
+}
+.portfolio-item { transition: opacity .35s ease, transform .35s ease, border-color .3s; }
+.portfolio-item.is-hiding { opacity: 0; transform: scale(.96); }
+
+/* ===== Testimonials carousel ===== */
+.carousel-indicator[aria-selected="true"] {
+  background: var(--color-accent);
+  transform: scale(1.4);
+}
+
+/* ===== Custom select ===== */
+.custom-select[aria-expanded="true"] { border-color: var(--color-primary); }
+.custom-select[aria-expanded="true"] > i { transform: rotate(180deg); }
+.custom-select.has-value .selected-text { color: inherit; }
+.custom-option[aria-selected="true"] { background: color-mix(in srgb, var(--color-primary) 20%, transparent); }
+
+/* ===== Scroll-to-top ===== */
+#scroll-to-top.is-visible { opacity: 1; visibility: visible; }
+
+/* ===== Settings sidebar ===== */
+#settings-sidebar.is-open { transform: translateX(0); }
+.font-option.active { border-color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
+.color-swatch {
+  aspect-ratio: 1; border-radius: .75rem; border: 2px solid transparent;
+  cursor: pointer; transition: transform .2s, border-color .2s;
+}
+.color-swatch:hover { transform: scale(1.08); }
+.color-swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--color-primary); }
+
+/* ===== Form feedback ===== */
+.form-status { margin-top: 1rem; text-align: center; font-weight: 700; color: #10b981; }
+
+/* ===== Reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+}
